@@ -1,0 +1,8 @@
+body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 20px; background: #f7f9fc; }
+.container { max-width: 780px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+h1 { margin-top: 0; }
+.controls { margin: 12px 0; }
+.start { background: #2d9cdb; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; }
+.stop { background: #ef476f; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; }
+.transcripts ul { list-style: none; padding-left: 0; }
+.transcripts li { padding: 8px 10px; border-bottom: 1px solid #eee; }
