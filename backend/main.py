@@ -41,6 +41,11 @@ def transcribe_file(model, wav_path: str) -> dict:
     # Blocking transcription call. Uses whisper model's transcribe API.
     # Returns result dict with text and language info.
     if model is None:
+        # If model not loaded (dependency missing), return a mock transcript so frontend can be tested
+        # without installing heavy dependencies. Set env var MOCK_TRANSCRIBE=0 to disable this behavior.
+        mock = os.environ.get("MOCK_TRANSCRIBE", "1")
+        if mock != "0":
+            return {"text": "[mock transcript — model not loaded]", "language": None}
         raise RuntimeError("Whisper model is not loaded on the server. Install dependencies and restart the server.")
 
     result = model.transcribe(wav_path)
